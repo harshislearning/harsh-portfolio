@@ -464,7 +464,14 @@
 
   function setActiveNav(id) {
     document.querySelectorAll('.nav-link').forEach(a => {
-      a.classList.toggle('is-active', a.getAttribute('data-nav') === id);
+      const on = a.getAttribute('data-nav') === id;
+      a.classList.toggle('is-active', on);
+      // Which section you are in was a tint and nothing else: a screen
+      // reader read six identical links. aria-current says which one is
+      // where the visitor is, and "location" is its word for a position
+      // within a page rather than a page within a site.
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
   }
 
